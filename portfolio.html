@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rizky Putra Saskara – Web Developer</title>
+<meta name="description" content="Portofolio Rizky Putra Saskara: Frontend Developer">
+<script>
+  try{const t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<style>
+:root{
+  --bg:#eef7f1;--surface:#fff;--ink:#0c2f26;--muted:#50665d;--line:#cfe3d8;
+  --tag:#ffcf33;--tag-ink:#3a2d00;--accent:#0f7a5a;--accent-ink:#fff;
+  --head:Georgia,"Times New Roman",serif;--body:system-ui,"Segoe UI",Roboto,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0a1a16;--surface:#12271f;--ink:#e6f2ec;--muted:#9bb5aa;--line:#24443a;
+  --tag:#ffcf33;--tag-ink:#3a2d00;--accent:#3fcf9f;--accent-ink:#06201a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;transition:background .3s,color .3s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tag);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+h2{font-family:var(--head);font-size:2rem;line-height:1.2;margin-bottom:10px}
+.lead{color:var(--muted);max-width:56ch;margin-bottom:34px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{font-style:normal;background:var(--tag);color:var(--tag-ink);padding:2px 10px 2px 16px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);font-size:.95rem}
+nav ul{list-style:none;display:flex;gap:6px}
+nav a{display:block;padding:6px 12px;border-radius:999px;text-decoration:none;font-size:.95rem;color:var(--muted);transition:.2s}
+nav a:hover{color:var(--ink)}
+nav a.active{background:var(--ink);color:var(--bg)}
+.tools{display:flex;gap:8px}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:var(--accent)}
+#cart-count{display:inline-block;min-width:1.4em;margin-left:4px;padding:0 6px;border-radius:999px;background:var(--tag);color:var(--tag-ink);font-weight:700;text-align:center}
+#cart-count.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.35)}}
+
+/* Hero */
+.hero{padding:88px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.hero h1{font-family:var(--head);font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;margin-bottom:20px}
+.hero h1 span.t{color:var(--accent);border-right:3px solid var(--accent);padding-right:4px;white-space:normal}
+.hero p{color:var(--muted);max-width:50ch;margin-bottom:28px;font-size:1.08rem}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--tag);border-color:var(--tag);color:var(--tag-ink)}
+.tagcard{justify-self:center;background:var(--tag);color:var(--tag-ink);padding:26px 34px 26px 64px;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%);transform:rotate(-4deg);position:relative;max-width:330px;animation:swing 1.2s ease-out 1}
+.tagcard::before{content:"";position:absolute;left:30px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg)}
+.tagcard b{display:block;font-family:var(--head);font-size:1.5rem;line-height:1.2;margin-bottom:6px}
+.tagcard small{font-size:.92rem}
+@keyframes swing{0%{transform:rotate(-14deg) translateY(-30px)}60%{transform:rotate(2deg)}100%{transform:rotate(-4deg)}}
+
+/* Tentang & keahlian */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:44px}
+.about p+p{margin-top:14px}
+.about p{color:var(--muted)}
+.skills{display:grid;gap:18px}
+.skills h3{font-size:.95rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:.9rem}
+
+/* Proyek */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 18px;font:inherit;cursor:pointer;transition:.2s}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.thumb{height:150px;display:grid;place-items:center;font-family:var(--head);font-size:1.6rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#0f7a5a,#0c2f26)}
+.thumb.ui{background:linear-gradient(135deg,#3b6ea5,#16283a)}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.1rem}
+.card p{color:var(--muted);font-size:.93rem}
+.sample{margin-left:8px;font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--tag);color:var(--tag-ink);vertical-align:middle}
+.stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.stack li{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.actions .btn{padding:8px 16px;font-size:.88rem}
+
+/* Kontak */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:44px}
+.contact ul{list-style:none;display:grid;gap:10px;margin-top:16px}
+form{display:grid;gap:14px}
+label{font-size:.88rem;font-weight:600;display:block;margin-bottom:4px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+textarea{min-height:130px;resize:vertical}
+.hint{font-size:.85rem;color:var(--muted);min-height:1.3em}
+
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem;text-align:center}
+
+/* Dialog */
+dialog{margin:auto;border:0;border-radius:16px;padding:0;max-width:min(520px,92vw);width:100%;background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,15,12,.6)}
+dialog[open]{animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.dlg{padding:26px}
+.dlg h3{font-family:var(--head);font-size:1.4rem;margin-bottom:8px;padding-right:30px}
+.dlg p,.dlg li{color:var(--muted)}
+.dlg ul.pts{margin:12px 0 14px 18px;display:grid;gap:4px}
+.x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:1.5rem;cursor:pointer}
+.x:hover{background:var(--bg)}
+.cart-list{list-style:none;display:grid;gap:8px;margin:14px 0}
+.cart-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink)}
+.cart-list button{border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;text-decoration:underline}
+
+@media (max-width:820px){
+  nav{display:none}
+  .hero .wrap,.about,.contact{grid-template-columns:1fr}
+  .tagcard{justify-self:start}
+  section{padding:60px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home"><i>Portofolio</i> Rizky Putra Saskara</a>
+    <nav aria-label="Menu utama">
+      <ul>
+        <li><a href="#home" class="active">Main</a></li>
+        <li><a href="#tentang">About</a></li>
+        <li><a href="#proyek">Project</a></li>
+        <li><a href="#kontak">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="open-cart" aria-label="Buka shortlist proyek">Shortlist<span id="cart-count">0</span></button>
+      <button class="icon-btn" id="theme" aria-label="Ganti tema">Theme</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div>
+        <h1>Im A <span class="t" id="typed"></span></h1>
+        <p>Front End Developer</p>
+        <div class="row">
+          <a class="btn" href="#proyek">Project</a>
+          <a class="btn ghost" href="#kontak">Contact</a>
+        </div>
+      </div>
+      <!-- <div class="tagcard" aria-hidden="true">
+        <b>IT enthusiast</b>
+        <small>Front End Developer</small>
+      </div> -->
+    </div>
+  </section>
+
+  <section id="tentang">
+    <div class="wrap about">
+      <div>
+        <h2>About Me</h2>
+        <p>I am an enthusiastic and passionate front-end developer with a keen interest in crafting engaging and dynamic user experiences using JavaScript. My journey into the world of web development began with a fascination for how websites work and a desire to create visually appealing and interactive interfaces.</p>
+        <p>As I continue to grow as a front-end developer, my goal is to become an expert in creating seamless and engaging user experiences. I aspire to work on projects that challenge me to push the boundaries of web development and allow me to collaborate with talented professionals in the industry. Ultimately, I aim to contribute to the creation of web applications that are not only functional but also delightful to use.  </p>
+        <p style="margin-top:18px"><a class="btn ghost" id="linkedin" href="#" target="_blank" rel="noopener">My Linkedin</a></p>
+        
+      </div>
+      <div class="skills" id="skills"></div>
+    </div>
+  </section>
+
+  <section id="proyek">
+    <div class="wrap">
+      <h2>Project</h2>
+      <div class="filters" role="group" aria-label="Filter proyek">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="ecommerce" aria-pressed="false">E-commerce</button>
+        <button data-filter="ui" aria-pressed="false">UI Component</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="wrap contact">
+      <div>
+        <h2>Email Me On</h2>
+        <p class="lead" style="margin-bottom:0">rizkyputrasaskara@gmail.com</p>
+        <ul>
+          <li><button class="btn ghost" id="copy-mail" type="button">Copy Email</button></li>
+          <li><a class="btn ghost" id="linkedin2" href="#" target="_blank" rel="noopener">Chat Me at LinkedIn</a></li>
+        </ul>
+      </div>
+      <form id="form" novalidate>
+        <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-email">Your Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="f-msg">Message</label><textarea id="f-msg" name="msg" required></textarea></div>
+        <p class="hint" id="hint" aria-live="polite"></p>
+        <button class="btn" type="submit">Submit</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> Rizky Putra Saskara</div></footer>
+
+<dialog id="detail"><div class="dlg"><button class="x" data-close aria-label="Tutup">&times;</button><div id="detail-body"></div></div></dialog>
+<dialog id="cart"><div class="dlg"><button class="x" data-close aria-label="Tutup">&times;</button>
+  <h3>Shortlist proyek</h3><div id="cart-body"></div></div></dialog>
+
+<script>
+/* ================== EDIT DI SINI ================== */
+const CONFIG = {
+  email: 'rizkyputrasaskara@gmail.com',   // ganti dengan email Anda
+  linkedin: 'https://www.linkedin.com/in/rizkyputrasaskara/',
+  roles: ['IT enthusiast.', 'Front End Developer.']
+};
+const SKILLS = {
+  'Frontend': ['HTML5', 'CSS3', 'JavaScript'],
+  'Praktik': ['Responsive layout', 'Wireframe ke UI', 'Halaman produk & katalog', 'Validasi form'],
+  'Tools': ['Whimsical', 'StackBlitz', 'JSFiddle']
+};
+// sample:true = proyek contoh. Ganti dengan proyek e-commerce Anda, lalu hapus baris "sample".
+const PROJECTS = [
+  { id:'tegukan', cat:'ecommerce', badge:'E-commerce', title:'Tegukan – Toko Tumbler',
+    short:'Landing page e-commerce botol minum, dibuat dari wireframe desktop.',
+    long:'Halaman toko tumbler yang dibangun dari wireframe Whimsical: hero, keunggulan produk, produk terlaris, penghargaan, tautan marketplace, dan footer.',
+    points:['Layout responsif untuk desktop, tablet, dan ponsel','Ilustrasi produk memakai SVG, tanpa gambar eksternal','Navigasi yang bisa diakses lewat keyboard'],
+    stack:['HTML','CSS'], url:'' },
+  { id:'login-modal', cat:'ui', badge:'Komponen UI', title:'Modal Login Interaktif',
+    short:'Modal login dengan animasi halus, validasi, dan status loading.',
+    long:'Komponen login yang bisa ditutup lewat tombol Batal, tombol X, klik area luar, atau Escape, dengan form yang selalu kosong saat dibuka.',
+    points:['Animasi muncul dan hilang dengan CSS transition','Validasi inline dan status loading pada tombol','Fokus keyboard terkunci di dalam modal'],
+    stack:['HTML','CSS','JavaScript'], url:'' },
+  { id:'contoh-1', cat:'ecommerce', badge:'E-commerce', sample:true, title:'Toko Online [ganti judul]',
+    short:'Contoh tempat proyek e-commerce Anda. Jelaskan singkat apa yang Anda bangun.',
+    long:'Isi dengan deskripsi proyek: jenis toko, fitur yang Anda kerjakan, dan hasilnya.',
+    points:['Tulis fitur utama yang Anda buat','Tulis tantangan yang Anda selesaikan','Tulis hasil atau dampaknya'],
+    stack:['HTML','CSS','JavaScript'], url:'' },
+  { id:'contoh-2', cat:'ecommerce', badge:'E-commerce', sample:true, title:'Katalog Produk [ganti judul]',
+    short:'Contoh proyek kedua. Ganti dengan proyek nyata atau hapus kartu ini.',
+    long:'Isi dengan deskripsi proyek Anda.',
+    points:['Fitur 1','Fitur 2','Fitur 3'],
+    stack:['HTML','CSS'], url:'' }
+];
+/* ================================================== */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const byId = (id) => PROJECTS.find((p) => p.id === id);
+
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('cart') || '[]').filter(byId); } catch (e) {}
+const saveCart = () => { try { localStorage.setItem('cart', JSON.stringify(cart)); } catch (e) {} };
+
+/* ---------- Teks mengetik ---------- */
+(() => {
+  const el = $('#typed'), roles = CONFIG.roles;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = roles[0]; return; }
+  let i = 0, j = 0, del = false;
+  (function tick() {
+    const w = roles[i];
+    el.textContent = w.slice(0, j);
+    if (!del && j === w.length) { del = true; return setTimeout(tick, 1500); }
+    if (del && j === 0) { del = false; i = (i + 1) % roles.length; }
+    j += del ? -1 : 1;
+    setTimeout(tick, del ? 30 : 65);
+  })();
+})();
+
+/* ---------- Render ---------- */
+$('#skills').innerHTML = Object.entries(SKILLS).map(([g, items]) =>
+  `<div><h3>${g}</h3><ul class="chips">${items.map((s) => `<li>${s}</li>`).join('')}</ul></div>`).join('');
+
+let filter = 'all';
+function renderProjects() {
+  $('#grid').innerHTML = PROJECTS.filter((p) => filter === 'all' || p.cat === filter).map((p) => {
+    const saved = cart.includes(p.id);
+    return `<article class="card">
+      <div class="thumb ${p.cat}" aria-hidden="true">${p.badge}</div>
+      <div class="card-body">
+        <h3>${p.title}${p.sample ? '<span class="sample">contoh</span>' : ''}</h3>
+        <p>${p.short}</p>
+        <ul class="stack">${p.stack.map((s) => `<li>${s}</li>`).join('')}</ul>
+        <div class="actions">
+          <button class="btn ghost" data-detail="${p.id}">Detail</button>
+          <button class="btn" data-save="${p.id}" aria-pressed="${saved}">${saved ? 'Tersimpan ✓' : 'Simpan ke shortlist'}</button>
+        </div>
+      </div></article>`;
+  }).join('');
+}
+
+function renderCart() {
+  const n = $('#cart-count');
+  n.textContent = cart.length;
+  n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
+  $('#cart-body').innerHTML = cart.length
+    ? `<ul class="cart-list">${cart.map((id) => `<li><span>${byId(id).title}</span><button data-remove="${id}">Hapus</button></li>`).join('')}</ul>
+       <button class="btn" data-ask>Tanyakan proyek ini</button>`
+    : '<p>Belum ada proyek. Tekan “Simpan ke shortlist” pada proyek yang menarik.</p>';
+}
+
+/* ---------- Aksi (event delegation) ---------- */
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const f = t.closest('[data-filter]');
+  if (f) {
+    filter = f.dataset.filter;
+    $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', b === f));
+    renderProjects();
+    return;
+  }
+  const d = t.closest('[data-detail]');
+  if (d) {
+    const p = byId(d.dataset.detail);
+    $('#detail-body').innerHTML = `<h3>${p.title}</h3><p>${p.long}</p>
+      <ul class="pts">${p.points.map((x) => `<li>${x}</li>`).join('')}</ul>
+      <ul class="stack">${p.stack.map((s) => `<li>${s}</li>`).join('')}</ul>
+      <div class="actions"><button class="btn" data-save="${p.id}" aria-pressed="${cart.includes(p.id)}">${cart.includes(p.id) ? 'Tersimpan ✓' : 'Simpan ke shortlist'}</button>
+      ${p.url ? `<a class="btn ghost" href="${p.url}" target="_blank" rel="noopener">Lihat demo</a>` : ''}</div>`;
+    $('#detail').showModal();
+    return;
+  }
+  const s = t.closest('[data-save]');
+  if (s) {
+    const id = s.dataset.save;
+    cart = cart.includes(id) ? cart.filter((x) => x !== id) : [...cart, id];
+    saveCart(); renderCart(); renderProjects();
+    $$('#detail [data-save]').forEach((b) => {
+      const on = cart.includes(b.dataset.save);
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? 'Tersimpan ✓' : 'Simpan ke shortlist';
+    });
+    return;
+  }
+  const r = t.closest('[data-remove]');
+  if (r) { cart = cart.filter((x) => x !== r.dataset.remove); saveCart(); renderCart(); renderProjects(); return; }
+  if (t.closest('[data-ask]')) {
+    $('#f-msg').value = `Halo Rizky, saya tertarik dengan proyek: ${cart.map((id) => byId(id).title).join(', ')}.\n\n`;
+    $('#cart').close();
+    $('#kontak').scrollIntoView();
+    $('#f-msg').focus();
+    return;
+  }
+  // Tutup dialog: tombol X atau klik area gelap
+  const dlg = t.closest('dialog');
+  if (t.matches('[data-close]') || (t instanceof HTMLDialogElement)) (dlg || t).close();
+});
+$('#open-cart').addEventListener('click', () => $('#cart').showModal());
+
+/* ---------- Tema ---------- */
+$('#theme').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) {}
+});
+
+/* ---------- Menu aktif saat scroll ---------- */
+const links = $$('nav a');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.hash === '#' + en.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+$$('main section').forEach((sec) => io.observe(sec));
+
+/* ---------- Kontak ---------- */
+$('#linkedin').href = $('#linkedin2').href = CONFIG.linkedin;
+$('#copy-mail').addEventListener('click', async (e) => {
+  try { await navigator.clipboard.writeText(CONFIG.email); e.target.textContent = 'Email Copied ✓'; }
+  catch { e.target.textContent = CONFIG.email; }
+  setTimeout(() => (e.target.textContent = 'Copy Email'), 2000);
+});
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#f-name').value.trim(), mail = $('#f-email').value.trim(), msg = $('#f-msg').value.trim();
+  const hint = $('#hint');
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) || !msg) {
+    hint.textContent = 'Lengkapi nama, email yang valid, dan pesan.';
+    return;
+  }
+  hint.textContent = 'Membuka aplikasi email Anda…';
+  const body = `${msg}\n\n— ${name} (${mail})`;
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Pesan dari portofolio: ' + name)}&body=${encodeURIComponent(body)}`;
+});
+
+$('#year').textContent = new Date().getFullYear();
+renderProjects();
+renderCart();
+</script>
+</body>
+</html>
